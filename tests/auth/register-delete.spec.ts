@@ -5,7 +5,7 @@ import { test, expect } from '@playwright/test';
 const FIXED_EMAIL = 'qa_manager_test@example.com';
 const FIXED_PASSWORD = 'Password123';
 
-test('E2E: Luồng đăng ký và xóa tài khoản hoàn chỉnh', async ({ page }) => {
+test('E2E: Register and delete account', async ({ page }) => {
     // 1. Truy cập trang web
     await page.goto('https://automationexercise.com/login');
 
