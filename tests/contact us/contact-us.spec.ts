@@ -1,5 +1,4 @@
 import { test, expect } from '@playwright/test';
-import path from 'path';
 
 test('TC_CONTACT_01: Contact Us Form Submission', async ({ page }) => {
     // 1 & 2. Truy cập trang chủ
@@ -18,8 +17,7 @@ test('TC_CONTACT_01: Contact Us Form Submission', async ({ page }) => {
 
     // 7. Upload file (sử dụng đường dẫn tương đối)
     // Hãy chắc chắn bạn có một file 'test_file.txt' trong thư mục project
-    const filePath = path.join(__dirname, '../../fixtures/upload/test_file.txt');
-    await page.locator('input[name="upload_file"]').setInputFiles(filePath);
+    await page.locator('input[type="file"]').setInputFiles('fixtures/upload/test_file.txt');
 
     // 8 & 9. Submit và xử lý Dialog (nút OK)
     page.on('dialog', dialog => dialog.accept()); // Tự động click OK trên alert box
